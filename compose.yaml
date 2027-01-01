@@ -1,0 +1,27 @@
+name: dustjacket
+
+services:
+  dustjacket:
+    build: .
+    image: dustjacket:local
+    restart: unless-stopped
+    environment:
+      DUSTJACKET_ORG_NAME: ${DUSTJACKET_ORG_NAME:-North Quay Records Office}
+      DUSTJACKET_ARCHIVE_NAME: ${DUSTJACKET_ARCHIVE_NAME:-Closed Files Index}
+      DUSTJACKET_ADMIN_TOKEN: ${DUSTJACKET_ADMIN_TOKEN:-}
+      DUSTJACKET_ALERT_WEBHOOK: ${DUSTJACKET_ALERT_WEBHOOK:-}
+      DUSTJACKET_ALERT_MIN_SEVERITY: ${DUSTJACKET_ALERT_MIN_SEVERITY:-high}
+      DUSTJACKET_ALERT_DEDUPE_SEC: ${DUSTJACKET_ALERT_DEDUPE_SEC:-600}
+      DUSTJACKET_TRUST_PROXY: ${DUSTJACKET_TRUST_PROXY:-false}
+      DUSTJACKET_COOKIE_SECURE: ${DUSTJACKET_COOKIE_SECURE:-auto}
+      DUSTJACKET_MAX_CONTENT_BYTES: ${DUSTJACKET_MAX_CONTENT_BYTES:-262144}
+      DUSTJACKET_MAX_RECORDS: ${DUSTJACKET_MAX_RECORDS:-500}
+    ports:
+      # Local-only by default. Use compose.caddy.yaml for TLS, or set
+      # DUSTJACKET_BIND=0.0.0.0 only behind another TLS proxy.
+      - "${DUSTJACKET_BIND:-127.0.0.1}:8790:8790"
+    volumes:
+      - dustjacket-data:/data
+
+volumes:
+  dustjacket-data:

@@ -1,0 +1,38 @@
+# Native Node 22 install (no Docker). Copy to /etc/systemd/system/dustjacket.service
+# after placing the repo at /opt/dustjacket, creating a `dustjacket` system user,
+# and optionally writing secrets/branding to /etc/dustjacket.env.
+[Unit]
+Description=Dustjacket decoy document archive
+Documentation=file:/opt/dustjacket/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dustjacket
+Group=dustjacket
+WorkingDirectory=/opt/dustjacket
+Environment=NODE_ENV=production
+Environment=DUSTJACKET_DATA_DIR=/var/lib/dustjacket
+Environment=DUSTJACKET_HOST=127.0.0.1
+Environment=DUSTJACKET_PORT=8790
+EnvironmentFile=-/etc/dustjacket.env
+ExecStart=/usr/bin/node /opt/dustjacket/src/cli.mjs serve
+Restart=on-failure
+RestartSec=3
+StateDirectory=dustjacket
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+ReadWritePaths=/var/lib/dustjacket
+
+[Install]
+WantedBy=multi-user.target

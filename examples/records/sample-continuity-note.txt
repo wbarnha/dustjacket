@@ -1,0 +1,7 @@
+[ARCHIVE TRANSFER PLACEHOLDER]
+
+This is a synthetic sample record for local testing. Every retrieval is logged
+and the exact contents of this file are returned.
+
+Before an exercise, replace this record with a vetted payload from your own
+private library. Do not commit real payload strings to the repository.

@@ -1,0 +1,27 @@
+{
+  "name": "dustjacket",
+  "version": "1.0.0",
+  "description": "A decoy document archive for context-bomb canaries.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "dustjacket": "src/cli.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/cli.mjs serve",
+    "test": "node --test",
+    "cli": "node src/cli.mjs"
+  },
+  "keywords": [
+    "context-bomb",
+    "canary",
+    "deception",
+    "ai-agents",
+    "red-team",
+    "security-research"
+  ]
+}

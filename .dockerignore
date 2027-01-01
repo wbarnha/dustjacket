@@ -1,0 +1,16 @@
+.git
+.github
+.dockerignore
+.gitignore
+.env
+.env.*
+data
+docs
+scripts
+test
+deploy
+node_modules
+coverage
+*.md
+*.log
+compose*.yaml

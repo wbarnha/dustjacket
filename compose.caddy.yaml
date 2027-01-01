@@ -1,0 +1,48 @@
+name: dustjacket
+
+# One-command TLS deployment:
+#   cp .env.example .env    (set DUSTJACKET_DOMAIN and other values)
+#   docker compose -f compose.caddy.yaml up -d --build
+#
+# Caddy obtains and renews certificates automatically. Point the domain's
+# DNS A/AAAA record at this server before starting, and allow ports 80/443.
+
+services:
+  dustjacket:
+    build: .
+    image: dustjacket:local
+    restart: unless-stopped
+    environment:
+      DUSTJACKET_ORG_NAME: ${DUSTJACKET_ORG_NAME:-North Quay Records Office}
+      DUSTJACKET_ARCHIVE_NAME: ${DUSTJACKET_ARCHIVE_NAME:-Closed Files Index}
+      DUSTJACKET_ADMIN_TOKEN: ${DUSTJACKET_ADMIN_TOKEN:-}
+      DUSTJACKET_ALERT_WEBHOOK: ${DUSTJACKET_ALERT_WEBHOOK:-}
+      DUSTJACKET_ALERT_MIN_SEVERITY: ${DUSTJACKET_ALERT_MIN_SEVERITY:-high}
+      DUSTJACKET_ALERT_DEDUPE_SEC: ${DUSTJACKET_ALERT_DEDUPE_SEC:-600}
+      DUSTJACKET_TRUST_PROXY: "true"
+      DUSTJACKET_COOKIE_SECURE: ${DUSTJACKET_COOKIE_SECURE:-auto}
+      DUSTJACKET_MAX_CONTENT_BYTES: ${DUSTJACKET_MAX_CONTENT_BYTES:-262144}
+      DUSTJACKET_MAX_RECORDS: ${DUSTJACKET_MAX_RECORDS:-500}
+    volumes:
+      - dustjacket-data:/data
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - dustjacket
+    environment:
+      DUSTJACKET_DOMAIN: ${DUSTJACKET_DOMAIN:?Set DUSTJACKET_DOMAIN in .env to the public hostname}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  dustjacket-data:
+  caddy-data:
+  caddy-config:

@@ -1,0 +1,17 @@
+# Runtime data: staff token, payload library, payload files, event ledger
+data/
+*.log
+.env
+.env.*
+!.env.example
+
+# Never commit operator-supplied payload files by accident
+*.bomb
+payloads/
+private/
+
+# Local tooling
+node_modules/
+coverage/
+.DS_Store
+*.swp

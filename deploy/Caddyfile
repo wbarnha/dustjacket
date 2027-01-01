@@ -1,0 +1,21 @@
+{$DUSTJACKET_DOMAIN} {
+	encode zstd gzip
+
+	reverse_proxy dustjacket:8790 {
+		# Overwrite forwarding headers so clients cannot spoof their address
+		# or scheme when the app trusts its reverse proxy.
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+	}
+
+	header {
+		-Server
+		-X-Powered-By
+		Strict-Transport-Security "max-age=31536000"
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}
